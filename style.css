@@ -160,7 +160,8 @@ html, body {
   border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
   background:
     radial-gradient(circle at 30% 24%, rgba(255,255,255,.85) 0 7%, transparent 8%),
-    radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 65%, #fff) 0%, var(--c) 55%, color-mix(in srgb, var(--c) 78%, #000) 100%);
+    radial-gradient(circle at 35% 30%, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 55%, rgba(0,0,0,.22) 100%),
+    var(--c); /* no color-mix(): unsupported in Firefox < 113, made balloons transparent */
   box-shadow: inset -6px -8px 14px rgba(0,0,0,.15), 0 8px 12px rgba(0,0,0,.12);
   cursor: pointer;
   transform-origin: 50% 100%;
@@ -171,7 +172,7 @@ html, body {
 .balloon::before { /* knot */
   content: ""; position: absolute; left: 50%; bottom: -9px;
   width: 14px; height: 11px; transform: translateX(-50%);
-  background: color-mix(in srgb, var(--c) 78%, #000);
+  background: linear-gradient(rgba(0,0,0,.22), rgba(0,0,0,.22)), var(--c);
   clip-path: polygon(50% 0, 0 100%, 100% 100%);
 }
 .balloon::after { /* string */
