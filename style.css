@@ -143,14 +143,15 @@ html, body {
 
 .message {
   position: fixed; left: 50%; bottom: 1.2rem;
-  transform: translate(-50%, 150%);
+  transform: translate(-50%, calc(100% + 3rem));
+  visibility: hidden;
   padding: .6rem 1.4rem;
   background: var(--red); color: #fff;
   border-radius: 22px; font-size: 1.3rem; font-weight: 600;
   box-shadow: 0 6px 14px rgba(0,0,0,.2);
-  transition: transform .25s; z-index: 5; pointer-events: none;
+  transition: transform .25s, visibility 0s .25s; z-index: 5; pointer-events: none;
 }
-.message.show { transform: translate(-50%, 0); }
+.message.show { transform: translate(-50%, 0); visibility: visible; transition: transform .25s; }
 
 /* ---------- Balloons ---------- */
 .balloon {
